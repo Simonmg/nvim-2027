@@ -1,9 +1,31 @@
-# Neovim minimal config (mini.deps)
+<div align="center">
+
+```text
+      .-''''''''-.             .-''''''''-.
+    .'            '.         .'            '.
+   /                \       /                \
+  |                  |-----|                  |
+  |                  |     |                  |
+   \                /       \                /
+    '.            .'         '.            .'
+      '-........-'             '-........-'
+```
+
+# Neovim minimal config
+
+**`mini.deps` · Lua · Linux + macOS · Omarchy**
+
+[![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A5%200.11.3-57A143?logo=neovim&logoColor=white)](https://neovim.io)
+[![Lua](https://img.shields.io/badge/Lua-5.1-2C2D72?logo=lua&logoColor=white)](https://www.lua.org)
+[![mini.deps](https://img.shields.io/badge/plugins-mini.deps-F7B731)](https://github.com/echasnovski/mini.nvim/blob/main/readme.md#minideps)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+</div>
 
 Configuración mínima y portable (Linux + macOS) gestionada con
 [mini.deps](https://github.com/echasnovski/mini.nvim/blob/main/readme.md#minideps).
 
-## Qué incluye
+## ✨ Qué incluye
 
 - **Gestor de plugins**: `mini.deps` (instala en `stdpath('data')/site/pack/deps`).
 - **mini.nvim**: `mini.icons`, `mini.pairs`, `mini.ai`, `mini.comment`,
@@ -40,15 +62,15 @@ Configuración mínima y portable (Linux + macOS) gestionada con
   agentes de IA 1/4 cada uno (`:Agents` / `<leader>aa`), con agentes
   configurables por máquina.
 
-## Requisitos
+## 📦 Requisitos
 
-### Linux (Omarchy)
+### 🐧 Linux (Omarchy)
 
 - Neovim >= 0.11.3 (recomendado 0.12+)
 - `git`, `curl`, `tar` y compilador C (`gcc`/`cc`).
 - Con Neovim >= 0.12, `tree-sitter` CLI para `nvim-treesitter` `main`.
 
-### macOS
+### 🍎 macOS
 
 ```sh
 brew install neovim git ripgrep
@@ -65,7 +87,7 @@ servidores LSP de Mason que son paquetes npm (`pyright`, `vtsls`, `intelephense`
 `php` en el sistema (`brew install php` en macOS; `omarchy pkg add php` en
 Omarchy).
 
-### Markdown
+### 📝 Markdown
 
 Al abrir un `.md` se renderiza solo (en modo normal; la línea del cursor se ve
 en crudo). Necesita una Nerd Font en la terminal para los iconos. Comandos:
@@ -84,7 +106,7 @@ Opcional: para renderizar fórmulas LaTeX instala el parser `latex`
 (`:TSInstall latex`) y alguno de los conversores `utftex` (libtexprintf) o
 `pylatexenc`; sin ellos el resto de Markdown se renderiza igual.
 
-### SQL (`sqls`)
+### 🗄️ SQL (`sqls`)
 
 `sqls` no se instala desde Mason (Mason lo compila con Go). Solo tiene que estar
 en el `PATH`; Neovim lo habilita igualmente:
@@ -111,7 +133,7 @@ La configuración no tiene rutas ni binarios específicos de Linux, salvo el
 soporte de temas de Omarchy, que se desactiva solo si no existe el enlace
 `~/.local/state/omarchy/current`.
 
-## Uso
+## 🚀 Uso
 
 - `:DepsUpdate` — actualizar plugins (con confirmación).
 - `:DepsUpdate!` — actualizar sin confirmación.
@@ -121,7 +143,7 @@ soporte de temas de Omarchy, que se desactiva solo si no existe el enlace
 - `:TSInstall <lenguaje>` — instalar parsers de treesitter (los de la lista ya
   se instalan solos al arrancar).
 
-## Lenguajes incluidos
+## 🧩 Lenguajes incluidos
 
 | Lenguaje | Treesitter | LSP | Notas |
 |---|---|---|---|
@@ -129,7 +151,7 @@ soporte de temas de Omarchy, que se desactiva solo si no existe el enlace
 | PHP | `php`, `phpdoc` | `intelephense` | LSP vía Node; `php` solo para ejecutar proyectos |
 | SQL | `sql` | `sqls` | `sqls` en el PATH; conexiones en `~/.config/sqls/config.yml` |
 
-## Atajos principales (leader = Espacio)
+## ⌨️ Atajos principales (leader = Espacio)
 
 | Atajo | Acción |
 |---|---|
@@ -159,7 +181,7 @@ soporte de temas de Omarchy, que se desactiva solo si no existe el enlace
 | `:AgentsClose` | Cerrar los paneles de agentes |
 | `q` (en modo normal del terminal) | Cerrar ese panel de agente |
 
-## Paneles de agentes IA
+## 🤖 Paneles de agentes IA
 
 `:Agents` (o `<leader>aa`) divide la pantalla en dos mitades: a la izquierda el
 editor ocupa 1/2 del ancho y toda la altura; la mitad derecha se divide
@@ -195,7 +217,7 @@ solo hay uno se repite. Cada entrada puede ser un comando en el `PATH` (`"claude
 con argumentos (`{ "pi", "--model", "..." }`). En macOS necesitas tener `pi` y
 `opencode` instalados y accesibles en el `PATH`.
 
-## Temas
+## 🎨 Temas
 
 - En Omarchy, `lua/plugins/theme.lua` es un enlace al `neovim.lua` del tema
   activo. `lua/config/theme.lua` lee ese archivo (formato de especificación de
@@ -207,7 +229,7 @@ con argumentos (`{ "pi", "--model", "..." }`). En macOS necesitas tener `pi` y
 - Si quieres desactivar la recarga automática: `vim.g.omarchy_theme_hotreload = false`.
 - Los colores de `transparency.lua` se reaplican en cada `ColorScheme`.
 
-## Estructura
+## 🗂️ Estructura
 
 ```
 init.lua                     opciones, plugins, keymaps, tema
@@ -224,7 +246,7 @@ lua/plugins/theme.lua        enlace al tema activo de Omarchy
 plugin/after/transparency.lua    fondos transparentes
 ```
 
-## Notas
+## 📝 Notas
 
 - No uses `omarchy-nvim-refresh` ni `omarchy reinstall configs`: restaurarían
   la configuración LazyVim de Omarchy y borrarían esta.
