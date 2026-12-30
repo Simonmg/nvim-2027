@@ -190,6 +190,44 @@ local function close_panels(tab)
   clear_nav_keymaps()
 end
 
+local function pid_alive(pid)
+  if type(pid) ~= "number" then
+    return false
+  end
+  local ok, result = pcall(vim.uv.kill, pid, 0)
+  return ok and result == 0
+end
+
+--- Información de los paneles de agentes abiertos en la pestaña actual.
+function M.status()
+  local tab = vim.api.nvim_get_current_tabpage()
+  local layout = layouts[tab]
+  if not layout then
+    return { active = false, panels = {} }
+  end
+
+  local slots = { "superior", "inferior" }
+  local panels = {}
+  for i, win in ipairs(layout.panels) do
+    if win_in_tab(win, tab) then
+      local data = vim.w[win].agent_panel or {}
+      local buf = vim.api.nvim_win_get_buf(win)
+      local job_id = vim.b[buf].terminal_job_id
+      local pid = job_id and vim.fn.jobpid(job_id) or nil
+      table.insert(panels, {
+        slot = slots[i] or ("panel " .. i),
+        label = agent_label(data.agent or "?"),
+        pid = pid,
+        alive = pid_alive(pid),
+        buf = buf,
+      })
+    end
+  end
+
+  local editor_buf = win_in_tab(layout.editor, tab) and vim.api.nvim_win_get_buf(layout.editor) or nil
+  return { active = true, editor_buf = editor_buf, panels = panels }
+end
+
 local function close_current_panel()
   local win = vim.api.nvim_get_current_win()
   if vim.w[win].agent_panel == nil then

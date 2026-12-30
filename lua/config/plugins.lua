@@ -410,6 +410,7 @@ now(function()
           { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
           { icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
           { icon = "󰚰 ", key = "u", desc = "Update Plugins", action = ":DepsUpdate" },
+          { icon = "󰘳 ", key = ":", desc = "All Commands", action = ":Telescope commands" },
           { icon = " ", key = "q", desc = "Quit", action = ":qa" },
         },
       },

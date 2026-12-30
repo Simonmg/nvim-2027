@@ -100,6 +100,16 @@ map("n", "<leader>mp", function()
   end
 end, { desc = "Markdown: mostrar/ocultar render" })
 
+-- Markdown: visor flotante del buffer actual.
+map("n", "<leader>mf", function()
+  require("config.markdown_viewer").toggle()
+end, { desc = "Markdown: visor flotante" })
+
+-- Agentes: estado de los paneles, sesiones de Claude y trabajos en curso.
+map("n", "<leader>as", function()
+  require("config.agent_status").toggle()
+end, { desc = "Agentes: estado y trabajos" })
+
 -- Window navigation (normal mode).
 map("n", "<C-h>", "<C-w>h", { desc = "Ventana izquierda" })
 map("n", "<C-j>", "<C-w>j", { desc = "Ventana inferior" })

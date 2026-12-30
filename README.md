@@ -10,7 +10,8 @@ Configuración mínima y portable (Linux + macOS) gestionada con
   `mini.surround` y `mini.hipatterns` (resalta colores `hsl()`).
 - **Snacks** (`snacks.nvim`): dashboard con cabecera ASCII, `picker` para
   búsquedas/archivos recientes y `explorer` para el explorador de archivos,
-  además de notificaciones e `input`.
+  además de notificaciones e `input`. En el dashboard, `:` abre todos los
+  comandos con Telescope.
 - **Telescope**: pickers adicionales con `telescope-fzf-native` y
   `telescope-file-browser` (atajos `;f`, `;r`, `sf`, etc.).
 - **git.nvim**: blame (`<leader>gb`) y abrir archivos en el repositorio
@@ -28,7 +29,8 @@ Configuración mínima y portable (Linux + macOS) gestionada con
   Neovim 0.11.
 - **Lector de Markdown**: `render-markdown.nvim` renderiza Markdown dentro de
   Neovim (títulos, listas, tablas, bloques de código, checkboxes, enlaces),
-  usando treesitter y `mini.icons`.
+  usando treesitter y `mini.icons`. Incluye visor flotante (`:MarkdownFloat` /
+  `<leader>mf`).
 - **Temas**: todos los colorschemes de Omarchy, con soporte para el cambio de
   tema en caliente de Omarchy. Fuera de Omarchy (macOS) usa `tokyonight-night`
   por defecto.
@@ -73,6 +75,10 @@ en crudo). Necesita una Nerd Font en la terminal para los iconos. Comandos:
   (también `<leader>mp`).
 - `:RenderMarkdown preview` — abrir una vista renderizada al lado.
 - `:RenderMarkdown` — activar.
+- `:MarkdownFloat` (o `<leader>mf`) — visor flotante del buffer Markdown actual.
+  También acepta un archivo: `:MarkdownFloat ruta/al/artefacto.md`.
+- `:AgentsStatus` (o `<leader>as`) — ventana flotante con el estado de los
+  agentes locales, sesiones de Claude Code y trabajos en segundo plano.
 
 Opcional: para renderizar fórmulas LaTeX instala el parser `latex`
 (`:TSInstall latex`) y alguno de los conversores `utftex` (libtexprintf) o
@@ -140,6 +146,8 @@ soporte de temas de Omarchy, que se desactiva solo si no existe el enlace
 | `<leader>gb`, `<leader>go` | Git blame (ventana) / abrir en el repositorio (git.nvim) |
 | `<leader>gB` | Mostrar/ocultar blame inline de la línea actual (gitsigns) |
 | `<leader>mp` | Markdown: mostrar/ocultar la vista renderizada del buffer |
+| `<leader>mf` | Markdown: visor flotante del buffer actual |
+| `<leader>as` | Agentes: ventana flotante de estado y trabajos |
 | `gd`, `gr`, `K` | Definición, referencias, documentación (LSP) |
 | `<leader>rn` | Renombrar símbolo |
 | `<leader>ca` | Acciones de código |
@@ -157,6 +165,10 @@ soporte de temas de Omarchy, que se desactiva solo si no existe el enlace
 editor ocupa 1/2 del ancho y toda la altura; la mitad derecha se divide
 horizontalmente en dos agentes apilados (uno arriba y otro abajo), cada uno
 1/4 de la pantalla. Al redimensionar Neovim se mantienen las proporciones.
+Puedes abrir `<leader>as` (`:AgentsStatus`) para ver en una ventana flotante
+los paneles locales, las sesiones de Claude Code (`~/.claude/sessions`) y los
+trabajos en segundo plano (`~/.claude/jobs`), con su estado y detalles.
+
 Volver a pulsar `<leader>aa` cierra los paneles y termina sus procesos. Para
 moverse desde un panel de agente: `<C-h/j/k/l>` o, mientras el modo agentes
 está activo, `<Tab>` / `<S-Tab>` para recorrer editor, agente superior y agente
@@ -205,6 +217,8 @@ lua/config/keymaps.lua       atajos (incluidos LSP)
 lua/config/theme.lua         carga y recarga de temas (Omarchy / fallback)
 lua/config/agents.lua        agentes por máquina / SO / NVIM_AGENTS
 lua/config/agent_panels.lua  layout editor 1/2 + dos agentes 1/4 horizontales
+lua/config/agent_status.lua  ventana flotante de estado de agentes y trabajos
+lua/config/markdown_viewer.lua  visor flotante de Markdown
 lua/config/remote_clipboard.lua  portapapeles para tmux/SSH/herdr (Omarchy)
 lua/plugins/theme.lua        enlace al tema activo de Omarchy
 plugin/after/transparency.lua    fondos transparentes
